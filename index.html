@@ -963,7 +963,11 @@
       if (targetPortal && /^https?:\/\//i.test(targetPortal)) {
         const baseGlobeUrl = window.location.href.split('?')[0];
         const sep = targetPortal.includes('?') ? '&' : '?';
-        window.location.href = `${targetPortal}${sep}globe=${encodeURIComponent(baseGlobeUrl)}`;
+        const fullTargetUrl = `${targetPortal}${sep}globe=${encodeURIComponent(baseGlobeUrl)}`;
+        const win = window.open(fullTargetUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = fullTargetUrl;
+        }
         return;
       }
       if (activeViewer && dest.photos && dest.photos.length > 0) {
